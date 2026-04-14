@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Create Account</h2>
+
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="register()">Register</button>
+</div>
+
+<script>
+function register() {
+    fetch("register.php", {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: `username=${username.value}&password=${password.value}`
+    })
+    .then(res => res.text())
+    .then(data => {
+        if (data === "Success") {
+            alert("Account created!");
+            window.location.href = "index.html"; //balik sa log in
+        } else {
+            alert(data);
+        }
+    });
+}
+</script>
+
+</body>
+</html>
